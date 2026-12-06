@@ -29,7 +29,7 @@ Standalone Rust binary that serves filesystem tools (view, text_edit, batch_edit
 | Startup, transports, shutdown cleanup | `src/main.rs`, `src/cli.rs`; HTTP access control in `src/http_auth.rs` |
 
 ## Conventions
-- Hard tabs (`rustfmt.toml`), default 100-col width — `cargo fmt` before done.
+- Hard tabs (`rustfmt.toml`), 120-col width (`max_width` in `rustfmt.toml`) — `cargo fmt` before done.
 - No inline test modules in production files. Unit tests: sibling `<module>_tests.rs`, wired with `#[cfg(test)] #[path = "<module>_tests.rs"] mod <module>_tests;`. Cross-module integration tests: `src/mcp/fs/fs_tests.rs`.
 - Every `.rs` file starts with the Apache 2.0 header — `Copyright 2026 Muvon Un Limited`; check the year when touching files in a new calendar year.
 - Async file I/O only via `tokio::fs`. Errors: `anyhow::bail!` for validation exits, `.context()` on propagation; no `.unwrap()`/`.expect()` outside tests and OnceLock init.
