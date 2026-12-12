@@ -26,9 +26,9 @@ Be respectful and constructive. We're all here to build something great. This pr
 1. Fork the repository
 2. Create a feature branch (`git checkout -b feature/amazing-feature`)
 3. Make your changes
-4. Ensure tests pass: `cargo test`
-5. Ensure clippy passes: `cargo clippy -- -D warnings`
-6. Format code: `cargo fmt`
+4. Ensure tests pass: `cargo test --all-features`
+5. Ensure clippy passes: `cargo clippy --all-features -- -D warnings`
+6. Check formatting: `cargo fmt --all -- --check`
 7. Commit with clear messages
 8. Push and open a Pull Request
 
@@ -43,15 +43,15 @@ cd octofs
 cargo build
 
 # Run tests
-cargo test
+cargo test --all-features
 
 # Run with debug logging
-RUST_LOG=debug cargo run
+RUST_LOG=debug cargo run -- mcp
 ```
 
 ## Code Standards
 
-- **Zero clippy warnings** — All code must pass `cargo clippy`
+- **Zero clippy warnings** — All code must pass `cargo clippy --all-features -- -D warnings`
 - **Tests** — Add tests for new functionality
 - **Documentation** — Update README.md for user-facing changes
 - **Commit messages** — Use clear, descriptive commit messages

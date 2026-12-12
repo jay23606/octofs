@@ -8,7 +8,7 @@ working notes for agents live in `.agents/` (see below).
 - Build: `cargo build` · Release: `cargo build --release`
 - Dev run: `cargo run -- mcp` (stdio; add `--bind 127.0.0.1:12345` for HTTP;
   `RUST_LOG=debug` for logs)
-- Format: `cargo fmt` — hard tabs (`rustfmt.toml`), default 100-col width
+- Format: `cargo fmt` — hard tabs (`rustfmt.toml`), 120-col width
 - Lint: `cargo clippy --all-features -- -D warnings`
 - Test: `cargo test --all-features` (one suite: `cargo test --all-features <name>`)
 - Coverage: `make coverage` (needs cargo-llvm-cov + llvm-tools-preview;
